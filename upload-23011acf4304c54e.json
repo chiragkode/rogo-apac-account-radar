@@ -1,0 +1,447 @@
+{
+ "_about": "Firm-level seed list for the APAC radar. Public, firm-level facts only. No personal data. scale_band (1-5) is an analyst judgment from each firm's public profile, not a reported figure. Triggers carry the public source they came from. rogo_status 'customer_named' = named in press as a Rogo user; 'customer_reported' = press reports it, unconfirmed by the firm.",
+ "accounts": [
+  {
+   "id": "gic",
+   "name": "GIC",
+   "segment": "swf_pension",
+   "market": "SG",
+   "scale_band": 5,
+   "rogo_status": "customer_reported",
+   "news_query": "GIC Singapore artificial intelligence",
+   "notes": "Singapore sovereign fund; Bloomberg (Aug 2026) reported it as a Rogo client, GIC declined to comment."
+  },
+  {
+   "id": "temasek",
+   "name": "Temasek",
+   "segment": "swf_pension",
+   "market": "SG",
+   "scale_band": 5,
+   "rogo_status": "prospect",
+   "news_query": "Temasek AI investment team",
+   "notes": "Peer of GIC; same buyer persona, same Singapore hub."
+  },
+  {
+   "id": "dbs",
+   "name": "DBS Bank (Institutional Banking)",
+   "segment": "bank_cib",
+   "market": "SG",
+   "scale_band": 5,
+   "rogo_status": "prospect",
+   "news_query": "DBS institutional banking AI bankers",
+   "ai_build": true,
+   "notes": "Builds heavily in-house; pitch Rogo as the finance-specific layer, not a replacement."
+  },
+  {
+   "id": "uob",
+   "name": "UOB (Group Wholesale Banking)",
+   "segment": "bank_cib",
+   "market": "SG",
+   "scale_band": 4,
+   "rogo_status": "prospect",
+   "news_query": "UOB wholesale banking AI"
+  },
+  {
+   "id": "ocbc",
+   "name": "OCBC (Global Wholesale Banking)",
+   "segment": "bank_cib",
+   "market": "SG",
+   "scale_band": 4,
+   "rogo_status": "prospect",
+   "news_query": "OCBC wholesale banking generative AI"
+  },
+  {
+   "id": "azalea",
+   "name": "Azalea Investment Management",
+   "segment": "pe",
+   "market": "SG",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "Azalea Investment Management fund"
+  },
+  {
+   "id": "kcp",
+   "name": "KCP (Kembangan Capital Partners)",
+   "segment": "pe",
+   "market": "SG",
+   "scale_band": 2,
+   "rogo_status": "prospect",
+   "news_query": "KCP Singapore Asia fund close",
+   "notes": "Debut Asia fund is mostly fund-of-funds, so fewer direct deal teams."
+  },
+  {
+   "id": "eastspring",
+   "name": "Eastspring Investments",
+   "segment": "asset_mgmt",
+   "market": "SG",
+   "scale_band": 4,
+   "rogo_status": "prospect",
+   "news_query": "Eastspring Investments AI research"
+  },
+  {
+   "id": "vertex",
+   "name": "Vertex Holdings",
+   "segment": "pe",
+   "market": "SG",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "Vertex Holdings venture fund close"
+  },
+  {
+   "id": "barclays_asia",
+   "name": "Barclays (Asia investment banking)",
+   "segment": "ib_global",
+   "market": "HK",
+   "scale_band": 5,
+   "rogo_status": "customer_reported",
+   "news_query": "Barclays Asia investment banking AI",
+   "notes": "Bloomberg reported a rollout across Barclays' Asian offices; unconfirmed."
+  },
+  {
+   "id": "jpm_apac",
+   "name": "J.P. Morgan (APAC investment banking)",
+   "segment": "ib_global",
+   "market": "HK",
+   "scale_band": 5,
+   "rogo_status": "prospect",
+   "news_query": "JPMorgan Asia investment banking AI tools",
+   "ai_build": true,
+   "notes": "Builds its own LLM stack; low near-term odds, watch only."
+  },
+  {
+   "id": "clsa",
+   "name": "CLSA",
+   "segment": "ib_regional",
+   "market": "HK",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "CLSA investment banking Asia"
+  },
+  {
+   "id": "eqt_bpea",
+   "name": "EQT Asia (BPEA)",
+   "segment": "pe",
+   "market": "HK",
+   "scale_band": 5,
+   "rogo_status": "prospect",
+   "news_query": "EQT BPEA Asia deal"
+  },
+  {
+   "id": "blackstone_asia",
+   "name": "Blackstone (Asia private equity)",
+   "segment": "pe",
+   "market": "HK",
+   "scale_band": 5,
+   "rogo_status": "prospect",
+   "news_query": "Blackstone Asia private equity deal"
+  },
+  {
+   "id": "pag",
+   "name": "PAG",
+   "segment": "pe",
+   "market": "HK",
+   "scale_band": 4,
+   "rogo_status": "prospect",
+   "news_query": "PAG Asia private equity fund"
+  },
+  {
+   "id": "hillhouse",
+   "name": "Hillhouse Investment",
+   "segment": "pe",
+   "market": "HK",
+   "scale_band": 4,
+   "rogo_status": "prospect",
+   "news_query": "Hillhouse Investment deal"
+  },
+  {
+   "id": "bain_asia",
+   "name": "Bain Capital (Asia private equity)",
+   "segment": "pe",
+   "market": "HK",
+   "scale_band": 5,
+   "rogo_status": "prospect",
+   "news_query": "Bain Capital Asia fund"
+  },
+  {
+   "id": "value_partners",
+   "name": "Value Partners Group",
+   "segment": "asset_mgmt",
+   "market": "HK",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "Value Partners Group research AI"
+  },
+  {
+   "id": "nomura",
+   "name": "Nomura (Investment Banking)",
+   "segment": "broker_jp",
+   "market": "JP",
+   "scale_band": 5,
+   "rogo_status": "customer_named",
+   "news_query": "Nomura investment banking AI",
+   "notes": "Named in press as a Rogo user. Expansion motion: more divisions, more seats."
+  },
+  {
+   "id": "daiwa",
+   "name": "Daiwa Securities Group",
+   "segment": "broker_jp",
+   "market": "JP",
+   "scale_band": 4,
+   "rogo_status": "customer_named",
+   "news_query": "Daiwa Securities generative AI",
+   "notes": "Named in press as a Rogo user."
+  },
+  {
+   "id": "smbc_nikko",
+   "name": "SMBC Nikko Securities",
+   "segment": "broker_jp",
+   "market": "JP",
+   "scale_band": 5,
+   "rogo_status": "prospect",
+   "news_query": "SMBC Nikko generative AI"
+  },
+  {
+   "id": "mizuho_sec",
+   "name": "Mizuho Securities",
+   "segment": "broker_jp",
+   "market": "JP",
+   "scale_band": 5,
+   "rogo_status": "prospect",
+   "news_query": "Mizuho Securities AI"
+  },
+  {
+   "id": "mufg_ms",
+   "name": "Mitsubishi UFJ Morgan Stanley Securities",
+   "segment": "broker_jp",
+   "market": "JP",
+   "scale_band": 5,
+   "rogo_status": "prospect",
+   "news_query": "MUFG AI employees bank"
+  },
+  {
+   "id": "integral",
+   "name": "Integral Corporation",
+   "segment": "pe",
+   "market": "JP",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "Integral Corporation Japan private equity"
+  },
+  {
+   "id": "advantage",
+   "name": "Advantage Partners",
+   "segment": "pe",
+   "market": "JP",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "Advantage Partners Japan fund"
+  },
+  {
+   "id": "jic",
+   "name": "JIC Capital",
+   "segment": "pe",
+   "market": "JP",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "JIC Capital Japan buyout"
+  },
+  {
+   "id": "macquarie_cap",
+   "name": "Macquarie Capital",
+   "segment": "ib_global",
+   "market": "AU",
+   "scale_band": 5,
+   "rogo_status": "prospect",
+   "news_query": "Macquarie Capital AI advisory"
+  },
+  {
+   "id": "barrenjoey",
+   "name": "Barrenjoey",
+   "segment": "ib_regional",
+   "market": "AU",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "Barrenjoey investment bank"
+  },
+  {
+   "id": "gresham",
+   "name": "Gresham Partners",
+   "segment": "ib_regional",
+   "market": "AU",
+   "scale_band": 2,
+   "rogo_status": "prospect",
+   "news_query": "Gresham Partners advisory"
+  },
+  {
+   "id": "jarden",
+   "name": "Jarden Australia",
+   "segment": "ib_regional",
+   "market": "AU",
+   "scale_band": 2,
+   "rogo_status": "prospect",
+   "news_query": "Jarden Australia deal"
+  },
+  {
+   "id": "pep",
+   "name": "Pacific Equity Partners",
+   "segment": "pe",
+   "market": "AU",
+   "scale_band": 4,
+   "rogo_status": "prospect",
+   "news_query": "Pacific Equity Partners fund"
+  },
+  {
+   "id": "bgh",
+   "name": "BGH Capital",
+   "segment": "pe",
+   "market": "AU",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "BGH Capital deal"
+  },
+  {
+   "id": "australiansuper",
+   "name": "AustralianSuper",
+   "segment": "swf_pension",
+   "market": "AU",
+   "scale_band": 5,
+   "rogo_status": "prospect",
+   "news_query": "AustralianSuper internal investment team AI"
+  },
+  {
+   "id": "future_fund",
+   "name": "Future Fund",
+   "segment": "swf_pension",
+   "market": "AU",
+   "scale_band": 4,
+   "rogo_status": "prospect",
+   "news_query": "Future Fund Australia technology"
+  },
+  {
+   "id": "kotak_ib",
+   "name": "Kotak Investment Banking",
+   "segment": "ib_regional",
+   "market": "IN",
+   "scale_band": 4,
+   "rogo_status": "prospect",
+   "news_query": "Kotak Investment Banking IPO pipeline"
+  },
+  {
+   "id": "avendus",
+   "name": "Avendus Capital",
+   "segment": "ib_regional",
+   "market": "IN",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "Avendus Capital deal advisory"
+  },
+  {
+   "id": "jm_fin",
+   "name": "JM Financial (Investment Banking)",
+   "segment": "ib_regional",
+   "market": "IN",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "JM Financial investment banking"
+  },
+  {
+   "id": "axis_cap",
+   "name": "Axis Capital",
+   "segment": "ib_regional",
+   "market": "IN",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "Axis Capital IPO"
+  },
+  {
+   "id": "chryscapital",
+   "name": "ChrysCapital",
+   "segment": "pe",
+   "market": "IN",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "ChrysCapital fund"
+  },
+  {
+   "id": "kedaara",
+   "name": "Kedaara Capital",
+   "segment": "pe",
+   "market": "IN",
+   "scale_band": 3,
+   "rogo_status": "prospect",
+   "news_query": "Kedaara Capital fund"
+  }
+ ],
+ "triggers": [
+  {
+   "account": "eqt_bpea",
+   "date": "2026-04-20",
+   "type": "fund_close",
+   "title": "EQT closes BPEA IX at USD 15.6B, Asia-Pacific's largest PE fund",
+   "source": "https://eqtgroup.com/en/news/eqt-raises-asia-pacifics-largest-private-equity-fund-closing-bpea-ix-at-usd-156-billion-in-total-commitments-2026-04-20"
+  },
+  {
+   "account": "blackstone_asia",
+   "date": "2026-06-02",
+   "type": "fund_close",
+   "title": "Blackstone closes its largest Asia PE fund at USD 13.1B",
+   "source": "https://www.thestar.com.my/business/business-news/2026/06/03/blackstone-closes-largest-asia-private-equity-fund-at-us131bil"
+  },
+  {
+   "account": "kcp",
+   "date": "2026-08-18",
+   "type": "fund_close",
+   "title": "KCP (Kembangan Capital Partners) reports USD 725M first close of debut Asia fund; about USD 500M goes to fund-of-funds",
+   "source": "https://www.dealstreetasia.com/?p=492441"
+  },
+  {
+   "account": "azalea",
+   "date": "2026-08-24",
+   "type": "fund_close",
+   "title": "Azalea raises over USD 1B in new commitments, incl. first evergreen PE fund",
+   "source": "https://www.dealstreetasia.com/stories/azalea-evergreen-pe-fund-2-493021"
+  },
+  {
+   "account": "dbs",
+   "date": "2026-08-24",
+   "type": "ai_adoption",
+   "title": "DBS rolls out agentic AI tools to about 1,500 relationship and credit managers",
+   "source": "https://www.crowdfundinsider.com/2026/08/300467-dbs-rolls-out-agentic-ai-tools-to-1500-bankers-aiming-to-significantly-cut-credit-assessment-time/"
+  },
+  {
+   "account": "mufg_ms",
+   "date": "2026-01-27",
+   "type": "ai_adoption",
+   "title": "MUFG deploys role-specific AI tools across 20 functions (group level)",
+   "source": "https://eastandpartners.com/news/mufg-seeks-enhanced-productivity-with-ai-employee-deployment/"
+  },
+  {
+   "account": "jpm_apac",
+   "date": "2026-05-21",
+   "type": "in_house_build",
+   "title": "JPMorgan rolls its own AI tools into investment banking worldwide; APAC head says adoption is early",
+   "source": "https://finance.yahoo.com/sectors/technology/articles/jpmorgan-rolls-ai-tools-investment-164725579.html"
+  },
+  {
+   "account": "gic",
+   "date": "2026-08-26",
+   "type": "rogo_reference",
+   "title": "Bloomberg reports GIC among Rogo's clients as Rogo opens Singapore hub",
+   "source": "https://www.bloomberg.com/news/articles/2026-08-26/ai-startup-that-upends-junior-bankers-work-sets-up-in-singapore"
+  },
+  {
+   "account": "nomura",
+   "date": "2026-08-26",
+   "type": "rogo_reference",
+   "title": "Nomura's investment banking division named as a Rogo user",
+   "source": "https://theedgemalaysia.com/node/815759"
+  },
+  {
+   "account": "daiwa",
+   "date": "2026-08-26",
+   "type": "rogo_reference",
+   "title": "Daiwa Securities named as a Rogo user",
+   "source": "https://theedgemalaysia.com/node/815759"
+  }
+ ]
+}

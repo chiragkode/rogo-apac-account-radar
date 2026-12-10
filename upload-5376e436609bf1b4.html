@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rogo APAC account radar</title>
+<meta name="claude:search" content="An account intelligence dashboard that ranks Asia-Pacific banks, securities houses, private equity firms, sovereign funds and asset managers by fit and timing for an AI finance platform. Viewers filter by market and segment, re-weight the score with sliders, open an account to see triggers, entry personas and the play, and read a 90-day expansion plan. Looks like a financial newspaper graphics page with stacked score bars and a market heatmap. Also called a territory plan, ICP scoring model or prospect radar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a GTM head's Monday territory review, newspaper graphics desk standard
+   IDEA a desk-research territory book: ranked league table with the score drawn as stacked bars
+   PICTURE stacked horizontal bars of the top accounts, one segment per score factor, live with the weights
+   COLOUR ice ground, deep ink, hot pink for timing (the reason to call now), muted inks for the rest
+   TYPE Space Grotesk 700 display + Inter text
+   LAYOUT finding + key figures across the top, chart left and weight controls right; phone stacks title, chart, controls */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--panel:light-dark(#ffffff,#0b2d3b);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#4c6873,#9bb8c3);--rule:light-dark(#b9d6e0,#1d4656);--pink:#ff2e7e;--c1:light-dark(#06222e,#e6f4f9);--c2:light-dark(#2f6f86,#6fb3cc);--c3:light-dark(#7fb0c2,#3f7f96);--c4:light-dark(#a9c9d4,#2c5f72);--c5:light-dark(#c7dde5,#1f4a5a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4vw,46px);text-wrap:balance;max-width:22ch}
+h2{font-size:26px;margin:0 0 12px}
+h3{font-size:19px;margin:22px 0 8px}
+a{color:inherit;text-decoration-color:var(--pink);text-underline-offset:3px}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:70ch;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:2px;margin-top:22px;border-top:3px solid var(--ink)}
+.kpi{padding:12px 12px 4px 0}
+.kpi b{display:block;font:700 clamp(26px,3vw,36px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+nav button,.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:0 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px;cursor:pointer;padding:3px 4px;border-radius:6px;border:0;background:none;color:inherit;text-align:left;font-family:inherit}
+.bar:hover{background:color-mix(in srgb,var(--pink) 8%,transparent)}
+.bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{display:flex;height:18px;background:color-mix(in srgb,var(--rule) 40%,transparent);border-radius:3px;overflow:hidden}
+.bar .tr i{display:block;height:100%}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.tier{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 12px "Space Grotesk";margin-right:6px;border:1.5px solid var(--ink)}
+.tier.A{background:var(--pink);border-color:var(--pink);color:#fff}
+.tier.C{opacity:.55}
+.ctl label{display:grid;grid-template-columns:minmax(0,1fr) 2.6em;gap:4px 10px;font-size:14px;margin-bottom:12px}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--pink);height:28px}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+select,input[type=search],input[type=number]{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+input[type=search]{flex:1 1 14em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 6px;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:9px 6px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:color-mix(in srgb,var(--pink) 6%,transparent)}
+.heat td,.heat th{text-align:center}
+.heat td{font-variant-numeric:tabular-nums;font-weight:600;cursor:default}
+.feed li{margin:0 0 12px;list-style:none}
+.feed{padding:0;margin:0}
+.feed time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;display:block}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid var(--rule);margin-right:6px;white-space:nowrap}
+.chip.hot{border-color:var(--pink);color:var(--pink)}
+.plan{max-width:78ch}
+.plan table{margin:10px 0 18px}
+.small{font-size:13px;color:var(--mute)}
+dialog{border:0;border-radius:12px;padding:0;max-width:min(680px,94vw);width:100%;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0 /.35)}
+dialog::backdrop{background:rgb(6 34 46 /.55)}
+.dl{padding:22px}
+.dl header{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.parts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14px;margin:12px 0}
+.parts span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.6em;font-size:13px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+@media(prefers-reduced-motion:no-preference){.bar .tr i{transition:width .35s ease}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1 id="finding">APAC account radar for Rogo</h1>
+  <p class="lede" id="lede">Ranks APAC banks, securities houses, private equity firms, sovereign funds and asset managers by fit and timing for Rogo, from public firm-level data. Built by Chirag Kode.</p>
+  <div class="kpis" id="kpis"></div>
+  <nav role="tablist" id="tabs">
+    <button role="tab" data-v="radar" aria-selected="true">Radar</button>
+    <button role="tab" data-v="accounts">Accounts</button>
+    <button role="tab" data-v="heatmap">Market × segment</button>
+    <button role="tab" data-v="triggers">Trigger feed</button>
+    <button role="tab" data-v="plan">90-day APAC plan</button>
+    <button role="tab" data-v="method">Method</button>
+  </nav>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section data-view="radar">
+  <div class="grid">
+    <div class="panel">
+      <h2>Top accounts, score by factor</h2>
+      <div class="legend" id="legend"></div>
+      <div class="bars" id="bars"></div>
+      <p class="small" style="margin-top:12px">Click a row for triggers, entry persona and the play. Pink is timing: the reason to call this month.</p>
+    </div>
+    <div>
+      <div class="panel ctl">
+        <h2>Weights</h2>
+        <div id="sliders"></div>
+        <button class="btn" id="reset" type="button">Reset weights</button>
+      </div>
+      <div class="panel ctl" style="margin-top:16px">
+        <h2>Pipeline maths</h2>
+        <label for="price">Seat price, USD a year<output id="priceOut"></output><input id="price" type="range" min="1000" max="8000" step="100"></label>
+        <label for="win">Share of seats won in Tier A<output id="winOut"></output><input id="win" type="range" min="5" max="60" step="5" value="20"></label>
+        <p style="margin:0"><b id="pipe" style="font:700 30px 'Space Grotesk'"></b><br><span class="small" id="pipeNote"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-view="accounts" hidden>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search accounts" aria-label="Search accounts">
+    <select id="fMarket" aria-label="Market"></select>
+    <select id="fSeg" aria-label="Segment"></select>
+    <select id="fTier" aria-label="Tier"><option value="">All tiers</option><option>A</option><option>B</option><option>C</option></select>
+    <select id="fRoute" aria-label="Route"></select>
+    <button class="btn" id="copyCsv" type="button">Copy as CSV</button>
+  </div>
+  <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Account</th><th>Market</th><th>Segment</th><th>Tier</th><th>Score</th><th>Route</th><th>Latest trigger</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="small" id="count"></p>
+</section>
+
+<section data-view="heatmap" hidden>
+  <h2>Average score by market and segment</h2>
+  <p class="small">Cell = average score (account count). Darker pink = hotter territory.</p>
+  <div class="scroll"><table class="heat" id="heat"></table></div>
+</section>
+
+<section data-view="triggers" hidden>
+  <h2>Trigger feed, newest first</h2>
+  <ul class="feed" id="feed"></ul>
+</section>
+
+<section data-view="plan" hidden><div class="plan panel"><!--__PLAN__--></div></section>
+
+<section data-view="method" hidden><div class="plan panel">
+  <h2>How the score works</h2>
+  <p>Each account gets 0 to 100 from six factors. You can move every weight on the Radar tab; the source of truth is <code>radar/config.py</code>.</p>
+  <ul>
+    <li><strong>Segment fit:</strong> how close the firm is to Rogo's proven buyer. Investment banks and Japanese securities houses score highest, then boutiques, PE, sovereign and pension funds, asset managers and corporate banks.</li>
+    <li><strong>Scale:</strong> a 1 to 5 band for the size of the firm's deal and research teams in APAC. An analyst judgment from each firm's public profile, not a reported figure.</li>
+    <li><strong>Timing:</strong> public triggers such as fund closes, AI rollouts and deal activity. Each trigger halves in value every 120 days. In-house AI builds count against.</li>
+    <li><strong>Market priority:</strong> Singapore hub first, then Tokyo and Sydney (named hiring markets), Hong Kong, India.</li>
+    <li><strong>Reference pull:</strong> a named Rogo user in the same market and segment (Nomura, Daiwa) makes peers easier to win.</li>
+    <li><strong>Build risk:</strong> firms building their own LLM stack lose these points.</li>
+  </ul>
+  <h3>Data and limits</h3>
+  <p>Firm-level public data only: news feeds, company job boards, regulator registers and press. No LinkedIn, no personal contact data, robots.txt respected. Customers marked "reported" were named in press but not confirmed by the firm. Seat counts and the seat price are planning assumptions. <span id="metaLine"></span></p>
+</div></section>
+</div></main>
+
+<dialog id="dlg"><div class="dl" id="dlBody"></div></dialog>
+
+<script>
+{
+const DATA = /*__DATA__*/null;
+const M = DATA.meta, A = DATA.accounts;
+const FACT = ["timing","segment_fit","scale","market_priority","reference_pull","build_risk"];
+const FNAME = {timing:"Timing",segment_fit:"Segment fit",scale:"Scale",market_priority:"Market priority",reference_pull:"Reference pull",build_risk:"Build risk"};
+const FCOL = {timing:"var(--pink)",segment_fit:"var(--c1)",scale:"var(--c2)",market_priority:"var(--c3)",reference_pull:"var(--c4)",build_risk:"var(--c5)"};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return JSON.parse(localStorage.getItem("radar:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("radar:"+k,JSON.stringify(v))}catch(e){}}};
+let W = Object.assign({}, M.weights, store.get("w") || {});
+let price = store.get("price") || M.seat_price;
+
+function rescore(){
+  const tot = FACT.reduce((s,f)=>s+Number(W[f]),0) || 1;
+  for (const a of A){
+    a.p = {}; let s = 0;
+    for (const f of FACT){ const v = a.factors[f]*W[f]*100/tot; a.p[f]=v; s+=v; }
+    a.s = Math.round(s*10)/10;
+    a.t = (M.tiers.find(([cut])=>a.s>=cut)||[0,"C"])[1];
+  }
+  A.sort((x,y)=>y.s-x.s); A.forEach((a,i)=>a.r=i+1);
+}
+const fmtUSD = n => n>=1e6 ? "$"+(n/1e6).toFixed(1)+"M" : "$"+Math.round(n/1e3)+"k";
+
+function kpis(){
+  const tA = A.filter(a=>a.t==="A"), trig = A.flatMap(a=>a.triggers.map(t=>({...t,a})));
+  const recent = trig.filter(t=>t.days_old<=180).length;
+  const exp = A.filter(a=>a.motion==="Expand").length;
+  const k = [[A.length,"accounts scored"],[tA.length,"Tier A"],[recent,"triggers in 180 days"],[exp,"expansion accounts"],[Object.keys(M.markets).length,"markets"]];
+  $("kpis").innerHTML = k.map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  const by = {}; tA.forEach(a=>by[a.market]=(by[a.market]||0)+1);
+  const best = Object.entries(by).sort((x,y)=>y[1]-x[1])[0];
+  $("finding").textContent = best ? `${tA.length} APAC accounts are Tier A for Rogo, and ${best[1]} of them are in ${M.markets[best[0]]}` : "No Tier A accounts at these weights";
+}
+
+function bars(){
+  $("legend").innerHTML = FACT.map(f=>`<span><i style="background:${FCOL[f]}"></i>${FNAME[f]}</span>`).join("");
+  $("bars").innerHTML = A.slice(0,18).map(a=>`<button class="bar" data-id="${esc(a.id)}" type="button"><span class="nm"><span class="tier ${a.t}">${a.t}</span>${esc(a.name)}</span><span class="tr">${FACT.map(f=>`<i style="width:${a.p[f].toFixed(2)}%;background:${FCOL[f]}" title="${FNAME[f]} ${a.p[f].toFixed(1)}"></i>`).join("")}</span><span class="v">${a.s.toFixed(0)}</span></button>`).join("");
+}
+
+function sliders(){
+  $("sliders").innerHTML = FACT.map(f=>`<label for="w_${f}">${FNAME[f]}<output id="o_${f}">${W[f]}</output><input id="w_${f}" data-f="${f}" type="range" min="0" max="40" value="${W[f]}"></label>`).join("");
+  $("sliders").addEventListener("input", e=>{const f=e.target.dataset.f; if(!f) return; W[f]=Number(e.target.value); $("o_"+f).textContent=W[f]; store.set("w",W); all();});
+}
+
+function pipeline(){
+  const win = Number($("win").value)/100;
+  const tA = A.filter(a=>a.t==="A");
+  const seats = tA.reduce((s,a)=>s+a.seat_estimate,0);
+  $("priceOut").textContent = fmtUSD(price); $("winOut").textContent = Math.round(win*100)+"%";
+  $("pipe").textContent = fmtUSD(seats*win*price)+" ARR";
+  $("pipeNote").textContent = `${tA.length} Tier A accounts, about ${seats.toLocaleString()} addressable seats in total. Planning assumption, not a forecast.`;
+}
+
+function opts(id, label, vals){ $(id).innerHTML = `<option value="">${label}</option>` + vals.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join(""); }
+function filtered(){
+  const q=$("q").value.toLowerCase(), m=$("fMarket").value, s=$("fSeg").value, t=$("fTier").value, r=$("fRoute").value;
+  return A.filter(a=>(!q||a.name.toLowerCase().includes(q))&&(!m||a.market===m)&&(!s||a.segment===s)&&(!t||a.t===t)&&(!r||a.route===r));
+}
+function table(){
+  const rows = filtered();
+  $("rows").innerHTML = rows.map(a=>{const t=a.triggers[0]; return `<tr data-id="${esc(a.id)}"><td class="n" data-l="#">${a.r}</td><td data-l="Account"><strong>${esc(a.name)}</strong></td><td data-l="Market">${esc(a.market_label)}</td><td data-l="Segment">${esc(a.segment_label)}</td><td data-l="Tier"><span class="tier ${a.t}">${a.t}</span></td><td class="n" data-l="Score">${a.s.toFixed(1)}</td><td data-l="Route">${esc(a.route)}</td><td data-l="Latest trigger">${t?esc(t.title):'<span class="small">none yet</span>'}</td></tr>`}).join("");
+  $("count").textContent = `${rows.length} of ${A.length} accounts shown.`;
+}
+
+function heat(){
+  const mk = Object.keys(M.markets), sg = Object.keys(M.segments);
+  const cell = (m,s)=>{const xs=A.filter(a=>a.market===m&&a.segment===s); if(!xs.length) return `<td data-l="${esc(M.markets[m])}" class="small">–</td>`; const av=xs.reduce((t,a)=>t+a.s,0)/xs.length; const pct=Math.max(0,Math.min(1,(av-40)/45)); return `<td data-l="${esc(M.markets[m])}" style="background:color-mix(in srgb,var(--pink) ${Math.round(pct*70)}%,transparent)">${av.toFixed(0)} <span class="small">(${xs.length})</span></td>`;};
+  $("heat").innerHTML = `<thead><tr><th>Segment</th>${mk.map(m=>`<th>${esc(M.markets[m])}</th>`).join("")}</tr></thead><tbody>${sg.map(s=>`<tr><th style="text-align:left">${esc(M.segments[s])}</th>${mk.map(m=>cell(m,s)).join("")}</tr>`).join("")}</tbody>`;
+}
+
+function feed(){
+  const ts = A.flatMap(a=>a.triggers.map(t=>({...t,a}))).sort((x,y)=>y.date.localeCompare(x.date));
+  $("feed").innerHTML = ts.map(t=>`<li><time>${esc(t.date)}</time><span class="chip ${t.points>0.4?'hot':''}">${esc(t.type.replace(/_/g," "))}</span><strong>${esc(t.a.name)}</strong>: ${esc(t.title)} <a href="${esc(t.source)}" target="_blank" rel="noopener">source</a></li>`).join("") || "<li>No triggers yet. Run with --live.</li>";
+}
+
+function open(id){
+  const a = A.find(x=>x.id===id); if(!a) return;
+  $("dlBody").innerHTML = `<header><div><h2 style="margin:0">${esc(a.name)}</h2><p class="small" style="margin:4px 0 0">${esc(a.market_label)} · ${esc(a.segment_label)} · ${esc(a.motion)} · routed to ${esc(a.route)}</p></div><button class="btn" type="button" id="close" aria-label="Close">Close</button></header>
+  <p style="margin:14px 0 0"><span class="tier ${a.t}">${a.t}</span><b style="font:700 28px 'Space Grotesk'">${a.s.toFixed(1)}</b> <span class="small">rank ${a.r} of ${A.length}</span></p>
+  <div class="parts">${FACT.map(f=>`<span><i style="display:inline-block;width:10px;height:10px;background:${FCOL[f]};margin-right:6px"></i>${FNAME[f]}</span><span>${a.p[f].toFixed(1)}</span>`).join("")}</div>
+  <h3>Why now</h3><p style="margin:0">${esc(a.angle)}</p>
+  ${a.triggers.length?`<ul class="feed" style="margin-top:8px">${a.triggers.map(t=>`<li><time>${esc(t.date)} · ${esc(t.type.replace(/_/g," "))}</time>${esc(t.title)} <a href="${esc(t.source)}" target="_blank" rel="noopener">source</a></li>`).join("")}</ul>`:""}
+  <h3>Play</h3><p style="margin:0">${esc(a.play)}</p>
+  <h3>Entry personas (titles)</h3><ul>${a.personas.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+  ${a.notes?`<h3>Notes</h3><p style="margin:0">${esc(a.notes)}</p>`:""}
+  <p class="small">Seat estimate for sizing: ${a.seat_estimate}. Check the licence on the <a href="${esc(a.register)}" target="_blank" rel="noopener">${esc(a.market_label)} regulator register</a>.</p>`;
+  $("close").onclick = ()=>$("dlg").close();
+  $("dlg").showModal();
+}
+
+function all(){ rescore(); kpis(); bars(); pipeline(); table(); heat(); feed(); }
+
+opts("fMarket","All markets",Object.entries(M.markets));
+opts("fSeg","All segments",Object.entries(M.segments));
+opts("fRoute","All routes",[...new Set(A.map(a=>a.route))].map(r=>[r,r]));
+sliders();
+$("price").value = price;
+$("price").addEventListener("input",e=>{price=Number(e.target.value);store.set("price",price);pipeline();});
+$("win").addEventListener("input",pipeline);
+$("reset").addEventListener("click",()=>{W=Object.assign({},M.weights);store.set("w",W);sliders();all();});
+for (const id of ["q","fMarket","fSeg","fTier","fRoute"]) $(id).addEventListener("input",table);
+$("bars").addEventListener("click",e=>{const b=e.target.closest(".bar"); if(b) open(b.dataset.id);});
+$("rows").addEventListener("click",e=>{const r=e.target.closest("tr"); if(r) open(r.dataset.id);});
+$("dlg").addEventListener("click",e=>{if(e.target.id==="dlg") $("dlg").close();});
+$("copyCsv").addEventListener("click",async()=>{
+  const rows=[["rank","account","market","segment","tier","score","route","latest_trigger"],...filtered().map(a=>[a.r,a.name,a.market_label,a.segment_label,a.t,a.s,a.route,a.triggers[0]?.title||""])];
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  try{await navigator.clipboard.writeText(csv);$("copyCsv").textContent="Copied";}catch(e){$("copyCsv").textContent="Copy blocked";}
+  setTimeout(()=>$("copyCsv").textContent="Copy as CSV",1800);
+});
+function show(v){
+  if(!document.querySelector(`[data-view="${v}"]`)) v="radar";
+  document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; location.hash=b.dataset.v; show(b.dataset.v);});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+$("metaLine").textContent = `Data as of ${M.as_of}, mode: ${M.mode}, built ${M.generated_at}.`;
+all();
+show(location.hash.slice(1)||"radar");
+}
+</script>
+</body>
+</html>
